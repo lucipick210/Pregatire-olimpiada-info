@@ -28,7 +28,7 @@ int main() {
         sirX[n++] = val;
     }
 
-    // Citire al doilea sir
+ 
     while (scanf("%llu", &val) == 1) {
         if (val == 13)
             break;
@@ -41,17 +41,13 @@ int main() {
         return 0;
     }
 
-    // Sortam cele doua siruri
+
     sortare(sirX, n);
     sortare(sirY, m);
 
     int direct = 1;
     int invers = 1;
-
-    // =========================
-    // PROPORTIONALITATE DIRECTA
-    // =========================
-
+    
     for (int i = 1; i < n; i++) {
         if (sirX[i] * sirY[0] != sirX[0] * sirY[i]) {
             direct = 0;
@@ -65,9 +61,7 @@ int main() {
         printf("Direct proportionale. Raportul %.1E\n", raport);
     }
 
-    // =========================
-    // PROPORTIONALITATE INVERSA
-    // =========================
+
 
     unsigned long long produs = sirX[0] * sirY[n - 1];
 
@@ -83,9 +77,7 @@ int main() {
                (double)produs);
     }
 
-    // =========================
-    // NICIUNA
-    // =========================
+
 
     if (!direct && !invers) {
         printf("Neproportionale\n");
